@@ -579,6 +579,13 @@
 .about .cats-head{margin-top:44px;border-top-color:var(--line,rgba(255,255,255,.12))}
 .about .cats-head h3{color:inherit}
 .about .cats-head p{color:var(--muted,rgba(255,255,255,.58))}
+.kick-player{margin:0 0 22px}
+.kick-player[hidden],.live-strip[hidden]{display:none}
+.kick-frame{position:relative;aspect-ratio:16/9;width:100%;border-radius:var(--radius);overflow:hidden;background:#000;border:1px solid var(--line)}
+.kick-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.kick-chat{margin-top:14px}
+.live-strip{position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:99;display:inline-flex;align-items:center;padding:7px 16px;border-radius:999px;background:rgba(190,40,40,.92);color:#fff;font:700 12px/1.2 'JetBrains Mono',monospace;letter-spacing:.06em;text-decoration:none;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@media (max-width:720px){.kick-frame{border-radius:18px}.kick-chat{width:100%}.live-strip{top:70px}}
 </style>
 </head>
 <body><div aria-hidden="true" class="scroll-progress" id="scrollProgress"></div>
@@ -598,6 +605,7 @@
 </div>
 </nav>
 </div>
+<a class="live-strip" id="liveStrip" href="#yayin" hidden>🔴 Şu an canlı · İzle</a>
 <header id="top">
 <video autoplay="" class="hero-video" id="heroVideo" muted="" aria-hidden="true" playsinline="" poster="hero_masa_ilk.jpg" preload="auto"></video>
 <div class="hero-shade"></div>
@@ -824,6 +832,10 @@ v.src=window.matchMedia('(max-width:760px)').matches?'hero_masa_mobil.mp4':'hero
 </div>
 <p>Yayın açtığımda rozet yanar. Ana rota çoğunlukla Valorant.</p>
 </div>
+<div class="kick-player" id="kickPlayer" hidden>
+<div class="kick-frame"><iframe id="kickFrame" data-src="https://player.kick.com/lumossnox?autoplay=true&amp;muted=true" title="Kick canlı yayın" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+<a class="btn btn-primary kick-chat" href="https://kick.com/lumossnox" rel="noopener" target="_blank">Sohbete katıl</a>
+</div>
 <div class="panel live-card reveal">
 <div class="live-info">
 <span class="live-badge" id="liveBadge"><span class="live-dot"></span><span id="liveText">Durum kontrol ediliyor…</span></span>
@@ -969,6 +981,30 @@ v.src=window.matchMedia('(max-width:760px)').matches?'hero_masa_mobil.mp4':'hero
     })();
   
 
+    // Kick oynatıcı + canlı şerit (60 sn'de bir kontrol)
+    (function(){
+      const box=document.getElementById('kickPlayer'),frame=document.getElementById('kickFrame'),strip=document.getElementById('liveStrip');
+      if(!box||!frame||!strip)return;
+      function apply(state){
+        const show=state!=='offline';
+        box.hidden=!show;
+        strip.hidden=state!=='live';
+        if(show){if(!frame.getAttribute('src'))frame.setAttribute('src',frame.dataset.src);}
+        else if(frame.getAttribute('src')){frame.removeAttribute('src');}
+      }
+      async function check(){
+        let state='unknown';
+        try{
+          const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),8000);
+          const r=await fetch('https://kick.com/api/v2/channels/lumossnox',{headers:{'Accept':'application/json'},signal:ctl.signal});
+          clearTimeout(t);
+          if(r.ok){const d=await r.json();state=(d&&d.livestream)?'live':'offline';}
+        }catch(e){}
+        apply(state);
+      }
+      check();setInterval(check,60000);
+    })();
+
     // Premium interaction layer: desktop parallax / tilt, active nav, scroll progress.
     const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
     if (finePointer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1057,7 +1093,7 @@ const D={
 "Valorant ağırlıklı akşam yayınları. Omen, Chamber ve arada mod değiştirten diğer oyunlar.":"Evening streams focused on Valorant. Omen, Chamber and a few other games when the mood changes.",
 "Kanala git":"Go to channel","Tekrar izle":"Replay","04 / bağlantı kur":"04 / connect","İş ve profesyonel konular için e-posta, oyun ve yayın için Kick ya da Discord üzerinden ulaşabilirsiniz.":"For business and professional matters, reach me by email; for gaming and streaming, via Kick or Discord.",
 "Akşamki maça takım arkadaşı olmak ya da yayına selam bırakmak için — kapım açık.":"Whether it's teaming up for an evening match or dropping by the stream to say hi — my door is open.",
-"E-posta gönder":"Send email","E-posta":"Email","Yol":"Road","Gökyüzü":"Sky","açık hava":"outdoors","iş & iş dışı":"work & off work","Fotoğrafa dokun ya da kaydır":"Tap or swipe the photo","ev ekibi":"home crew","Dört patili ekip.":"The four-pawed crew.","Evin asıl sahipleri. Karta tıkla, albüm açılsın.":"The real owners of the house. Tap a card to open the album.","kıdemli":"senior","Evin en kıdemlisi; soyadını resmen almış tek üye. Sakin, ağırbaşlı, her şeyden haberdar.":"The most senior member — the only one with an official surname. Calm, dignified, aware of everything.","gözcü":"lookout","Dolap üstleri dahil evin bütün yükseklikleri onun bölgesi. Her şeyi yukarıdan izler.":"Every high spot in the house, wardrobe tops included, is his territory. Watches everything from above.","hanımefendi":"the lady","Mavi gözlü hanımefendi. Tasmasıyla parka çıkar, kazağıyla poz verir.":"The blue-eyed lady of the house. Goes to the park on a leash, poses in her sweater.","afacan":"the rascal","İsim konusunda bir türlü karar kılınamadı; adı İsimsiz kaldı. Enerjisi adının aksine gayet net.":"No one could ever settle on a name, so his name became Nameless. His energy, unlike his name, is very clear.","Muhasebe & Finans":"Accounting & Finance","Sunucuya katıl":"Join the server","Başa dön":"Back to top","Kopyalandı.":"Copied."
+"E-posta gönder":"Send email","E-posta":"Email","Yol":"Road","Gökyüzü":"Sky","açık hava":"outdoors","iş & iş dışı":"work & off work","Fotoğrafa dokun ya da kaydır":"Tap or swipe the photo","ev ekibi":"home crew","Dört patili ekip.":"The four-pawed crew.","Evin asıl sahipleri. Karta tıkla, albüm açılsın.":"The real owners of the house. Tap a card to open the album.","kıdemli":"senior","Evin en kıdemlisi; soyadını resmen almış tek üye. Sakin, ağırbaşlı, her şeyden haberdar.":"The most senior member — the only one with an official surname. Calm, dignified, aware of everything.","gözcü":"lookout","Dolap üstleri dahil evin bütün yükseklikleri onun bölgesi. Her şeyi yukarıdan izler.":"Every high spot in the house, wardrobe tops included, is his territory. Watches everything from above.","hanımefendi":"the lady","Mavi gözlü hanımefendi. Tasmasıyla parka çıkar, kazağıyla poz verir.":"The blue-eyed lady of the house. Goes to the park on a leash, poses in her sweater.","afacan":"the rascal","İsim konusunda bir türlü karar kılınamadı; adı İsimsiz kaldı. Enerjisi adının aksine gayet net.":"No one could ever settle on a name, so his name became Nameless. His energy, unlike his name, is very clear.","Muhasebe & Finans":"Accounting & Finance","Sunucuya katıl":"Join the server","Başa dön":"Back to top","Kopyalandı.":"Copied.","Sohbete katıl":"Join chat","🔴 Şu an canlı · İzle":"🔴 Live now · Watch"
 };
 const originals=new WeakMap();let current='tr';
 const preserve=(raw,newText)=>{const l=(raw.match(/^\\s*/)||[''])[0],r=(raw.match(/\\s*$/)||[''])[0];return l+newText+r};
