@@ -509,6 +509,8 @@
     white-space:nowrap;cursor:pointer
   }
   .mobile-quick-dock .kick{background:var(--accent);color:#20150f}
+  .mobile-quick-dock{left:12px;transform:none;gap:3px;padding:6px}
+  .mobile-quick-dock a,.mobile-quick-dock button{padding:11px 9px;font-size:11.5px}
 }
 </style>
 
@@ -598,6 +600,7 @@
 <a href="#klip">Klip</a>
 <a href="#yayin">Yayın</a>
 <a href="#iletisim">İletişim</a>
+<a href="/calismalar/">Çalışmalarım</a>
 </div>
 <div class="nav-side">
 <button aria-label="Tema değiştir" class="nav-icon" id="themeToggle" type="button">☾</button>
@@ -1062,13 +1065,14 @@ v.src=window.matchMedia('(max-width:760px)').matches?'hero_masa_mobil.mp4':'hero
   <a href="#klip">Klip</a>
   <a class="kick" href="https://kick.com/lumossnox" target="_blank" rel="noopener">Kick</a>
   <button type="button" onclick="navigator.clipboard.writeText('Sertacture'); if(window.showToast) showToast('Discord adı kopyalandı.');">Discord</button>
+  <a href="/calismalar/">Çalışmalarım</a>
 </div>
 
 
 <script id="site-language-script">
 (()=>{
 const D={
-"Hakkımda":"About","Hayat":"Life","Klip":"Clip","Yayın":"Live","İletişim":"Contact","Kick'e git":"Visit Kick","ilgi alanları":"interests","Aşağı in":"Scroll down","İletişime geç":"Get in touch",
+"Hakkımda":"About","Hayat":"Life","Klip":"Clip","Yayın":"Live","İletişim":"Contact","Çalışmalarım":"My Work","Kick'e git":"Visit Kick","ilgi alanları":"interests","Aşağı in":"Scroll down","İletişime geç":"Get in touch",
 "Muhasebe alanında çalışıyorum. İş dışında oyun, teknoloji, bisiklet ve yayınla ilgileniyorum.":"I work in accounting. Outside of work I'm into games, technology, cycling and streaming.",
 "01 / yayın":"01 / stream","03 / dışarı":"03 / outdoors","Bisiklet & Yürüyüş":"Cycling & Walking","Bisiklet · Yürüyüş · Adrenalin":"Cycling · Hiking · Adrenaline","Açık hava":"Outdoors","04 / favori":"04 / favorites","Hikâye · maç modu":"Story · match mode","main ajan":"main agent","oyun modu":"game mode",
 "Muhasebe işimin merkezinde; oyun, bisiklet ve yürüyüş ise iş dışında en çok zaman ayırdığım alanlar.":"Accounting is at the center of my work; games, cycling and hiking are where most of my free time goes.",

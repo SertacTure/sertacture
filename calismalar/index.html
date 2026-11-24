@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Çalışmalarım — Sertaç Türe</title>
+<meta name="description" content="Muhasebe ve maliyet takibi için geliştirdiğim sistemler.">
+<meta name="theme-color" content="#0e1411">
+<link rel="canonical" href="https://sertacture.com/calismalar/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('sertacture-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+:root{--bg:#f7f2ea;--panel:#fff;--ink:#101613;--muted:#6d766f;--line:rgba(16,22,19,.10);--accent:#d9915c;--accent-2:#f0b47e;--shadow:0 24px 70px rgba(16,22,19,.10)}
+html[data-theme="dark"]{--bg:#0e1411;--panel:#151d18;--ink:#f3ede4;--muted:#a0aba1;--line:rgba(255,255,255,.08);--shadow:0 34px 90px rgba(0,0,0,.30)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);line-height:1.7;overflow-x:hidden;min-height:100svh;background:radial-gradient(circle at 80% 10%,rgba(217,145,92,.16),transparent 30%),radial-gradient(circle at 12% 18%,rgba(102,89,216,.10),transparent 26%),var(--bg)}
+.nav-wrap{position:fixed;top:16px;left:0;right:0;z-index:100;pointer-events:none}
+nav{pointer-events:auto;width:min(1080px,calc(100% - 30px));margin:auto;padding:10px 12px 10px 18px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-radius:18px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 78%,transparent);backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);box-shadow:0 14px 40px rgba(0,0,0,.15)}
+.logo{text-decoration:none;color:var(--ink);font-family:'Playfair Display',serif;font-size:20px;white-space:nowrap}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a,.nav-icon{text-decoration:none;border:0;background:transparent;cursor:pointer;color:var(--muted);font:700 13px 'Manrope',sans-serif;padding:9px 11px;border-radius:10px;transition:.25s ease;position:relative}
+.nav-links a:hover,.nav-icon:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.nav-links a.active{color:var(--ink);background:rgba(255,255,255,.055)}
+.nav-links a.active::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--accent);transform:translateX(-50%)}
+.nav-side{display:flex;align-items:center;gap:8px}
+.nav-icon{width:42px;height:38px;display:grid;place-items:center;padding:0;font-size:18px;line-height:1}
+.nav-cta{background:var(--accent);color:#20150f;text-decoration:none;font-weight:800;font-size:13px;padding:10px 15px;border-radius:12px;transition:.25s ease}
+.nav-cta:hover{transform:translateY(-1px);background:var(--accent-2)}
+.lang-switch{display:flex;align-items:center}
+.lang-switch button{border:0;background:transparent;color:var(--muted);font:800 11px/1 'Manrope',sans-serif;letter-spacing:.06em;padding:6px 8px;position:relative;cursor:pointer}
+.lang-switch button+button{border-left:1px solid rgba(128,128,128,.35)}
+.lang-switch button.active{color:var(--accent)}
+.lang-switch button.active::after{content:"";position:absolute;left:8px;right:8px;bottom:1px;height:2px;border-radius:2px;background:var(--accent)}
+main{width:min(1080px,calc(100% - 30px));margin:auto;padding:150px 0 90px}
+.eyebrow{font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-2)}
+h1{font:600 clamp(48px,9vw,92px)/.95 'Playfair Display',serif;letter-spacing:-.04em;margin:20px 0 18px}
+.lead{color:var(--muted);font-size:18px;max-width:560px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
+.card{display:flex;flex-direction:column;gap:12px;padding:34px;border:1px solid var(--line);border-radius:28px;background:color-mix(in srgb,var(--panel) 80%,transparent);box-shadow:var(--shadow);transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-4px);border-color:rgba(217,145,92,.45)}
+.card h2{font:600 clamp(26px,3.4vw,36px)/1.1 'Playfair Display',serif;letter-spacing:-.02em}
+.card p{color:var(--muted);font-size:16px;flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 20px;border-radius:14px;text-decoration:none;font-weight:800;font-size:14px;background:var(--accent);color:#1b120d;transition:.25s ease;align-self:flex-start;margin-top:10px}
+.btn:hover{background:var(--accent-2);transform:translateY(-2px)}
+.note{margin-top:28px;font-size:13px;color:var(--muted);opacity:.7}
+.mobile-quick-dock{display:none}
+@media(max-width:760px){
+.nav-wrap{top:8px}
+nav{width:calc(100% - 18px);padding:8px 8px 8px 13px;border-radius:16px;gap:8px}
+.nav-links{display:none}
+.logo{font-size:18px}
+.nav-side{gap:5px}
+.nav-icon{width:38px;height:36px;font-size:17px}
+.nav-cta{padding:8px 10px;font-size:11px;border-radius:10px;white-space:nowrap}
+.lang-switch button{padding:6px}
+main{padding:110px 0 110px}
+.cards{grid-template-columns:1fr;gap:16px;margin-top:32px}
+.card{padding:26px;border-radius:24px}
+.btn{width:100%}
+body{padding-bottom:72px}
+.mobile-quick-dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:250;display:flex;align-items:center;gap:6px;padding:7px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 16px 40px rgba(0,0,0,.26);max-width:calc(100% - 18px)}
+.mobile-quick-dock a{color:var(--ink);text-decoration:none;font:800 12px/1 'Manrope',sans-serif;padding:11px 12px;border-radius:11px;white-space:nowrap}
+.mobile-quick-dock a.kick{background:var(--accent);color:#20150f}
+}
+</style>
+</head>
+<body>
+<div class="nav-wrap">
+<nav aria-label="Ana navigasyon">
+<a class="logo" href="/">Sertaç Türe</a>
+<div class="nav-links">
+<a href="/#hakkimda">Hakkımda</a>
+<a href="/#hayat">Hayat</a>
+<a href="/#klip">Klip</a>
+<a href="/#yayin">Yayın</a>
+<a href="/#iletisim">İletişim</a>
+<a href="/calismalar/" class="active" aria-current="page">Çalışmalarım</a>
+</div>
+<div class="nav-side">
+<div class="lang-switch" aria-label="Dil / Language"><button type="button" data-lang="tr">TR</button><button type="button" data-lang="en">EN</button></div>
+<button aria-label="Tema değiştir" class="nav-icon" id="themeToggle" type="button">☾</button>
+<a class="nav-cta" href="https://kick.com/lumossnox" rel="noopener" target="_blank">Kick'e git</a>
+</div>
+</nav>
+</div>
+<main>
+<span class="eyebrow">sertacture / çalışmalarım</span>
+<h1>Çalışmalarım.</h1>
+<p class="lead">Muhasebe ve maliyet takibi için geliştirdiğim sistemler.</p>
+<div class="cards">
+<article class="card">
+<h2>COH Maliyet ERP</h2>
+<p>Maliyet hesaplama, kur takibi ve günlük otomatik yedek.</p>
+<a class="btn" href="https://erp.sertacture.com">Giriş yap <span aria-hidden="true">→</span></a>
+</article>
+<article class="card">
+<h2>Fason Üretim Takip</h2>
+<p>Fason üretim maliyetlerinin takibi ve raporlanması.</p>
+<a class="btn" href="https://fason.sertacture.com">Giriş yap <span aria-hidden="true">→</span></a>
+</article>
+</div>
+<p class="note">Sistemlere yalnızca yetkili kullanıcılar giriş yapabilir.</p>
+</main>
+<div class="mobile-quick-dock" aria-label="Hızlı bağlantılar">
+<a href="/">Ana sayfa</a>
+<a class="kick" href="https://kick.com/lumossnox" target="_blank" rel="noopener">Kick</a>
+<a href="/calismalar/" aria-current="page">Çalışmalarım</a>
+</div>
+<script>
+(function(){
+var D={"Hakkımda":"About","Hayat":"Life","Klip":"Clip","Yayın":"Live","İletişim":"Contact","Çalışmalarım":"My Work","Kick'e git":"Visit Kick","Ana sayfa":"Home",
+"Çalışmalarım.":"My Work.","sertacture / çalışmalarım":"sertacture / my work",
+"Muhasebe ve maliyet takibi için geliştirdiğim sistemler.":"Systems I built for accounting and cost tracking.",
+"Maliyet hesaplama, kur takibi ve günlük otomatik yedek.":"Cost calculation, exchange-rate tracking and automatic daily backup.",
+"Fason üretim maliyetlerinin takibi ve raporlanması.":"Tracking and reporting of subcontract production costs.",
+"Giriş yap":"Sign in","Sistemlere yalnızca yetkili kullanıcılar giriş yapabilir.":"Only authorized users can sign in."};
+var orig=new WeakMap();
+function setLang(l){document.documentElement.lang=l;
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){var p=n.parentElement;if(!p||/^(SCRIPT|STYLE)$/.test(p.tagName)||p.closest('.lang-switch'))continue;
+var raw=n.nodeValue,t=raw.trim();if(!t)continue;
+if(l==='en'){if(D[t]){if(!orig.has(n))orig.set(n,raw);n.nodeValue=raw.replace(t,D[t]);}}
+else if(orig.has(n)){n.nodeValue=orig.get(n);}}
+document.title=l==='en'?'My Work — Sertaç Türe':'Çalışmalarım — Sertaç Türe';
+document.querySelectorAll('.lang-switch button').forEach(function(b){b.classList.toggle('active',b.dataset.lang===l)});
+try{localStorage.setItem('sertacture_lang',l)}catch(e){}}
+document.querySelector('.lang-switch').addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(b)setLang(b.dataset.lang)});
+var saved='tr';try{saved=localStorage.getItem('sertacture_lang')==='en'?'en':'tr'}catch(e){}
+setLang(saved);
+var tt=document.getElementById('themeToggle');
+function icon(){tt.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☾':'☀'}
+icon();
+tt.addEventListener('click',function(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('sertacture-theme',n)}catch(e){}icon()});
+})();
+</script>
+</body>
+</html>
