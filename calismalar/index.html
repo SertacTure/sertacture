@@ -40,6 +40,7 @@ h1{font:600 clamp(48px,9vw,92px)/.95 'Playfair Display',serif;letter-spacing:-.0
 .lead{color:var(--muted);font-size:18px;max-width:560px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
 .card{display:flex;flex-direction:column;gap:12px;padding:34px;border:1px solid var(--line);border-radius:28px;background:color-mix(in srgb,var(--panel) 80%,transparent);box-shadow:var(--shadow);transition:transform .25s ease,border-color .25s ease}
+.games-eyebrow{display:inline-block;margin-top:56px}.cards-one{grid-template-columns:1fr 1fr;margin-top:18px}
 .card:hover{transform:translateY(-4px);border-color:rgba(217,145,92,.45)}
 .card h2{font:600 clamp(26px,3.4vw,36px)/1.1 'Playfair Display',serif;letter-spacing:-.02em}
 .card p{color:var(--muted);font-size:16px;flex:1}
@@ -103,6 +104,14 @@ body{padding-bottom:72px}
 </article>
 </div>
 <p class="note">Sistemlere yalnızca yetkili kullanıcılar giriş yapabilir.</p>
+<span class="eyebrow games-eyebrow">oyunlar</span>
+<div class="cards cards-one">
+<article class="card">
+<h2>Lumos Arcade</h2>
+<p>Kendi yaptığım 12 oyunlu slot simülasyonu. Yalnızca sanal kredi; gerçek para, ödeme veya ödül yoktur.</p>
+<a class="btn" href="https://oyun.sertacture.com">Oyna <span aria-hidden="true">→</span></a>
+</article>
+</div>
 </main>
 <div class="mobile-quick-dock" aria-label="Hızlı bağlantılar">
 <a href="/">Ana sayfa</a>
@@ -116,7 +125,7 @@ var D={"Hakkımda":"About","Hayat":"Life","Klip":"Clip","Yayın":"Live","İleti�
 "Muhasebe ve maliyet takibi için geliştirdiğim sistemler.":"Systems I built for accounting and cost tracking.",
 "Maliyet hesaplama, kur takibi ve günlük otomatik yedek.":"Cost calculation, exchange-rate tracking and automatic daily backup.",
 "Fason üretim maliyetlerinin takibi ve raporlanması.":"Tracking and reporting of subcontract production costs.",
-"Giriş yap":"Sign in","Sistemlere yalnızca yetkili kullanıcılar giriş yapabilir.":"Only authorized users can sign in."};
+"Giriş yap":"Sign in","oyunlar":"games","Oyna":"Play","Kendi yaptığım 12 oyunlu slot simülasyonu. Yalnızca sanal kredi; gerçek para, ödeme veya ödül yoktur.":"A 12-game slot simulation I built. Virtual credits only; no real money, payments or prizes.","Sistemlere yalnızca yetkili kullanıcılar giriş yapabilir.":"Only authorized users can sign in."};
 var orig=new WeakMap();
 function setLang(l){document.documentElement.lang=l;
 var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
