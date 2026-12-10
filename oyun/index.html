@@ -481,6 +481,29 @@ html[data-motion="reduce"] .cell.mq .sym{animation:none}
 .v6wheel .hub{position:absolute;left:50%;top:50%;width:18%;height:18%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff6c8,#c8901e 60%,#5a3a04);border:3px solid #3a2004}
 #wheelMsg{font:700 18px Oswald,system-ui,sans-serif;min-height:28px}
 
+/* favorites + recently played */
+.v5row{margin:2px 0 12px}
+.v5row h2{font:700 14px Oswald,system-ui,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold2);margin:0 0 6px}
+.minis{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x proximity}
+.v5hint{margin:0;font-size:12.5px;color:#c9bfa8}
+.mini{flex:0 0 auto;scroll-snap-align:start;display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px 6px 8px;border-radius:12px;border:1px solid #6a4a2a;background:radial-gradient(circle at 50% 70%,#3a2a2a,#140a0e 80%);color:#fbe9c8;cursor:pointer;font:700 14px Oswald,system-ui,sans-serif;letter-spacing:.3px}
+.mini .mi{display:flex;height:32px;gap:1px}.mini .mi svg{height:100%;width:auto}
+.mini:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.mini.fire{background:radial-gradient(circle at 50% 70%,#c0300a,#3a0604 85%)}
+.mini.hot{background:radial-gradient(circle at 50% 70%,#b0103a,#2a0418 85%)}
+.mini.flame{background:radial-gradient(circle at 50% 70%,#e07a10,#4a1004 85%)}
+.mini.night{background:radial-gradient(circle at 50% 30%,#4a1a6a,#0e0614 85%)}
+.mini.royal{background:radial-gradient(circle at 50% 70%,#7a2ab0,#1e0630 85%)}
+.mini.desert,.mini.temple{background:radial-gradient(circle at 50% 70%,#c07a2a,#3a1a06 85%)}
+.mini.candy{background:radial-gradient(circle at 50% 70%,#ff7ac0,#5a0a4a 85%)}
+.mini.retro,.mini.wheel{background:radial-gradient(circle at 50% 70%,#3a2a8a,#0a0414 85%)}
+.mini.ocean{background:radial-gradient(circle at 50% 70%,#1a7aa0,#04162a 85%)}
+.v5card .fav{position:absolute;top:4px;left:6px;z-index:3;min-width:36px;min-height:36px;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;color:#f2d27e;text-shadow:0 1px 3px #000;cursor:pointer}
+.v5card .fav.on{color:#ffd23a;text-shadow:0 0 8px rgba(255,200,60,.8),0 1px 3px #000}
+.v5sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.v5card .fav::before{content:'\2606'}
+.v5card .fav.on::before{content:'\2605'}
+
 </style>
 </head>
 <body class="t-lobby">
@@ -548,6 +571,9 @@ html[data-motion="reduce"] .cell.mq .sym{animation:none}
 
   <div id="lobbyView">
     <div class="v5filters"><input id="gameSearch" type="search" data-i18n-ph="search" placeholder="Oyun ara…" autocomplete="off"><div class="chips" id="catChips" role="tablist" aria-label="Kategoriler"></div></div>
+    <section class="v5row" id="favSec" aria-labelledby="favH"><h2 id="favH" data-i18n="favs">Favoriler</h2><div class="minis" id="favRow"></div></section>
+    <section class="v5row hidden" id="recSec" aria-labelledby="recH"><h2 id="recH" data-i18n="recents">Son oynananlar</h2><div class="minis" id="recRow"></div></section>
+    <span class="v5sr" id="favLive" role="status" aria-live="polite"></span>
     <div class="lobby" id="lobby"></div>
     <div class="info" style="grid-template-columns:1fr;max-width:260px;margin:14px auto 0">
       <div class="box"><div class="k">Bakiye</div><div class="v" id="lobbyBal">0</div></div>
@@ -1829,6 +1855,7 @@ function openBL40(){
     onExit:()=>{ bl40=null; root.classList.add('hidden'); document.querySelector('.wrap').classList.remove('hidden'); state='lobby'; setScene('lobby'); renderJP(); renderInfo(); }});
 }
 function openGame(id,o){
+  noteRecent(id);   // "Son oynananlar" (only the game id is stored, in this browser)
   if(id==='bl40'){ openBL40(); return; }
   if(o&&o.resume){ const lb=o.resume.result.lineBet; const bi=LINE_BETS.indexOf(lb); if(bi>=0) betIdx=bi }
   sfx.click(); G=GAMES.find(g=>g.id===id); state='idle'; pendingWin=0; AUD.theme=G.id; ac(); AUD.startMusic(G.id);
@@ -2225,7 +2252,7 @@ try{ if(localStorage.getItem('sg_qa')==='1') window.SG_QA={ force(id,rows,vals){
 let LANG=(()=>{ try{ const v=localStorage.getItem('sg_lang'); return v==='en'?'en':'tr' }catch(e){ return 'tr' } })();
 const DICT={
  tr:{ lobby:'◀ Lobi', paytable:'Ödemeler', balance:'Bakiye', bet:'Bahis', win:'Kazanç', lastWin:'Son kazanç', totalWin:'Toplam kazanç', betUp:'Bahis ▲', betDown:'Bahis ▼', auto:'Oto', gamble:'Kumar', collect:'Al',
-   refill:'+1000 kredi yükle', footer:'Sanal kredi ile oynanan bir eğlence oyunudur, gerçek para kullanılmaz. Krediler hiçbir şekilde paraya, ödüle veya hediyeye çevrilemez ve satın alınamaz.', search:'Oyun ara…', all:'Tümü', classic:'Klasik hat', bonus:'Bonus oyunu', jackpot:'Jackpot', freespins:'Bedava spin', special:'Özel semboller', ways:'Hatsız', noGames:'Aramana uyan oyun yok.',
+   refill:'+1000 kredi yükle', footer:'Sanal kredi ile oynanan bir eğlence oyunudur, gerçek para kullanılmaz. Krediler hiçbir şekilde paraya, ödüle veya hediyeye çevrilemez ve satın alınamaz.', search:'Oyun ara…', all:'Tümü', classic:'Klasik hat', bonus:'Bonus oyunu', jackpot:'Jackpot', freespins:'Bedava spin', special:'Özel semboller', ways:'Hatsız', noGames:'Aramana uyan oyun yok.', favs:'Favoriler', recents:'Son oynananlar', favHint:'Favori eklemek için kartlardaki ☆ simgesine dokun (klavyede karta odaklanıp F tuşu).', favAdded:'{0} favorilere eklendi', favRemoved:'{0} favorilerden çıkarıldı',
    play:'Oyna', lines:'{0} hat', rtpExact:'RTP %{0}', rtpMeasured:'RTP ≈ %{0}', virtualOnly:'Ücretsiz sanal kredi • Gerçek para yatırma, çekme veya ödül yoktur', loading:'Yükleniyor…', guest:'Misafir', signIn:'Giriş yap',
    account:'Hesap', protection:'Oyuncu koruma', sessionTime:'Oturum süresi', collectOrGamble:'Al ya da Kumar ile katla.', limitLoss:'Günlük kayıp limitine ulaşıldı. Yarın yeniden oynayabilirsin.', limitTime:'Oturum süresi limitine ulaşıldı. Lütfen ara ver.', coolOff:'Mola süren devam ediyor.',
    email:'E-posta', password:'Şifre', password2:'Yeni şifre (en az 10 karakter, harf ve rakam)', displayName:'Görünen ad', register:'Kayıt ol', login:'Giriş yap', logout:'Çıkış yap', forgot:'Şifremi unuttum', sendLink:'Sıfırlama bağlantısı gönder', resetPw:'Şifreyi değiştir',
@@ -2240,7 +2267,7 @@ const DICT={
    e_invalid_credentials:'E-posta veya şifre hatalı.', e_locked:'Çok fazla hatalı deneme. 15 dakika sonra tekrar dene.', 'e_email-taken':'Bu e-posta ile kayıtlı bir hesap var.', 'e_password-too-short':'Şifre en az 10 karakter olmalı.', 'e_password-weak':'Şifrede en az bir harf ve bir rakam olmalı.',
    'e_bad-email':'Geçerli bir e-posta adresi yaz.', 'e_consent-required':'Devam etmek için iki onay kutusunu da işaretle.', 'e_rate-limited':'Çok fazla istek. Biraz sonra tekrar dene.', e_invalid:'Bilgiler doğrulanamadı.', 'e_registration-closed':'Yeni kayıtlar şu an kapalı.' },
  en:{ lobby:'◀ Lobby', paytable:'Paytable', balance:'Balance', bet:'Bet', win:'Win', lastWin:'Last win', totalWin:'Session wins', betUp:'Bet ▲', betDown:'Bet ▼', auto:'Auto', gamble:'Gamble', collect:'Collect',
-   refill:'+1000 credits', footer:'An entertainment game played with virtual credits; no real money is used. Credits can never be bought or exchanged for money, prizes or gifts.', search:'Search games…', all:'All', classic:'Classic lines', bonus:'Bonus game', jackpot:'Jackpot', freespins:'Free spins', special:'Special symbols', ways:'No lines', noGames:'No game matches your search.',
+   refill:'+1000 credits', footer:'An entertainment game played with virtual credits; no real money is used. Credits can never be bought or exchanged for money, prizes or gifts.', search:'Search games…', all:'All', classic:'Classic lines', bonus:'Bonus game', jackpot:'Jackpot', freespins:'Free spins', special:'Special symbols', ways:'No lines', noGames:'No game matches your search.', favs:'Favorites', recents:'Recently played', favHint:'Tap the ☆ on a card to add a favorite (on a keyboard, focus a card and press F).', favAdded:'{0} added to favorites', favRemoved:'{0} removed from favorites',
    play:'Play', lines:'{0} lines', rtpExact:'RTP {0}%', rtpMeasured:'RTP ≈ {0}%', virtualOnly:'Free virtual credits • No real-money deposits, withdrawals or prizes', loading:'Loading…', guest:'Guest', signIn:'Sign in',
    account:'Account', protection:'Player protection', sessionTime:'Session time', collectOrGamble:'Collect, or Gamble to double.', limitLoss:'Daily loss limit reached. You can play again tomorrow.', limitTime:'Session time limit reached. Please take a break.', coolOff:'Your break is still running.',
    email:'E-mail', password:'Password', password2:'New password (10+ characters, a letter and a digit)', displayName:'Display name', register:'Create account', login:'Sign in', logout:'Sign out', forgot:'Forgot password', sendLink:'Send reset link', resetPw:'Change password',
@@ -2279,15 +2306,41 @@ let lobbyCat='all', lobbyQ='';
 function cardHTML(id,name,sub,theme,icons,badge,lines){
   const R=BL40UI.RTP[id]; const rtp=R?(R.source==='exact'?tr('rtpExact',R.rtp.toFixed(2).replace('.',LANG==='tr'?',':'.')):tr('rtpMeasured',R.rtp.toFixed(2).replace('.',LANG==='tr'?',':'.'))):'';
   const tags=[lines?tr('lines',lines):tr('ways'),...CATS[id].filter(c=>c!=='ways'&&c!=='classic').map(c=>tr(c))];
-  return `<div class="tile v5card ${theme}" data-id="${id}" data-cats="${CATS[id].join(' ')}" data-name="${esc((name+' '+sub).toLocaleLowerCase('tr'))}" role="button" tabindex="0" aria-label="${esc(name)}: ${esc(sub)}. ${esc(rtp)}">${badge?`<span class="badge">${badge}</span>`:''}`
+  return `<div class="tile v5card ${theme}" data-id="${id}" data-cats="${CATS[id].join(' ')}" data-name="${esc((name+' '+sub).toLocaleLowerCase('tr'))}" role="button" tabindex="0" aria-keyshortcuts="F" aria-label="${esc(name)}: ${esc(sub)}. ${esc(rtp)}">${badge?`<span class="badge">${badge}</span>`:''}<span class="fav${isFav(id)?' on':''}" aria-hidden="true"></span>`
    +`<div class="in"><div class="icons">${icons}</div><div class="tn">${esc(name)}</div><div class="ts">${esc(sub)}</div></div>`
    +`<div class="meta"><div class="tags">${tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="row"><span class="rtp">${esc(rtp)}</span><span class="play">${tr('play')} ▶</span></div></div></div>`;
 }
+const BL40_META={id:'bl40',name:'Alev 40 Çan Link',sub:'40 hat • Çan Link • 4 jackpot',theme:'flame'};
+const lobbyGames=()=>GAMES.map(g=>({id:g.id,name:g.name,sub:g.sub,theme:g.theme,icons:ICONS[g.id],lines:g.mode==='tumble'?0:g.lines})).concat([{...BL40_META,icons:['B','7','B'],lines:40}]);
+const iconsHTML=ic=>ic.map(k=>artSVG(k==='cl'?'w':k)).join('');
 function buildLobbyV5(){
-  const cards=GAMES.map(g=>cardHTML(g.id,g.name,g.sub,g.theme,ICONS[g.id].map(k=>artSVG(k==='cl'?'w':k)).join(''),BADGE[g.id],g.mode==='tumble'?0:g.lines))
-   .concat(cardHTML('bl40','Alev 40 Çan Link','40 hat • Çan Link • 4 jackpot','flame',['B','7','B'].map(k=>artSVG(k)).join(''),'5×4',40));
-  $('lobby').innerHTML=cards.join('')+`<p class="v5empty hidden" id="lobbyEmpty">${tr('noGames')}</p>`; filterLobby();
+  const cards=lobbyGames().map(g=>cardHTML(g.id,g.name,g.sub,g.theme,iconsHTML(g.icons),g.id==='bl40'?'5×4':BADGE[g.id],g.lines));
+  $('lobby').innerHTML=cards.join('')+`<p class="v5empty hidden" id="lobbyEmpty">${tr('noGames')}</p>`; filterLobby(); renderRows();
 }
+
+// ---------- favorites + recently played (only game ids, kept in this browser; no effect on play or odds) ----------
+const lsIds=k=>{ try{ const a=JSON.parse(localStorage.getItem(k)||'[]'); return Array.isArray(a)?a.filter(x=>typeof x==='string'):[] }catch(e){ return [] } };
+const lsSave=(k,a)=>{ try{ localStorage.setItem(k,JSON.stringify(a)) }catch(e){} };
+let FAVS=lsIds('sg_favs'), RECENT=lsIds('sg_recent');
+const isFav=id=>FAVS.includes(id);
+function miniHTML(g){ return `<button type="button" class="mini ${g.theme}" data-id="${g.id}" aria-keyshortcuts="F" aria-label="${esc(g.name)}"><span class="mi">${iconsHTML(g.icons)}</span><span class="mn">${esc(g.name)}</span></button>` }
+function renderRows(){
+  const by=Object.fromEntries(lobbyGames().map(g=>[g.id,g]));
+  const fav=FAVS.filter(id=>by[id]), rec=RECENT.filter(id=>by[id]);
+  $('favRow').innerHTML=fav.length?fav.map(id=>miniHTML(by[id])).join(''):`<p class="v5hint">${tr('favHint')}</p>`;
+  $('recRow').innerHTML=rec.map(id=>miniHTML(by[id])).join(''); $('recSec').classList.toggle('hidden',!rec.length);
+}
+function toggleFav(id){
+  const g=lobbyGames().find(x=>x.id===id); if(!g)return;
+  const on=!isFav(id); FAVS=on?[...FAVS,id]:FAVS.filter(x=>x!==id); lsSave('sg_favs',FAVS);
+  document.querySelectorAll(`#lobby .tile[data-id="${id}"] .fav`).forEach(e=>e.classList.toggle('on',on));
+  renderRows(); $('favLive').textContent=tr(on?'favAdded':'favRemoved',g.name);
+}
+function noteRecent(id){ if(!id)return; RECENT=[id,...RECENT.filter(x=>x!==id)].slice(0,6); lsSave('sg_recent',RECENT); renderRows() }
+// star click is handled before the card opens the game; F toggles on a focused card or shortcut button (keyboard users)
+$('lobbyView').addEventListener('click',e=>{ const f=e.target.closest&&e.target.closest('.fav'); if(!f)return; e.stopPropagation(); const t=f.closest('.tile'); if(t) toggleFav(t.dataset.id) },true);
+$('lobbyView').addEventListener('keydown',e=>{ if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){ const t=e.target.closest&&e.target.closest('.tile,.mini'); if(t){ e.preventDefault(); toggleFav(t.dataset.id) } } });
+$('lobbyView').addEventListener('click',e=>{ const m=e.target.closest&&e.target.closest('.mini'); if(m) openGame(m.dataset.id) });
 function filterLobby(){ let n=0; document.querySelectorAll('#lobby .tile').forEach(t=>{ const ok=(lobbyCat==='all'||t.dataset.cats.split(' ').includes(lobbyCat))&&(!lobbyQ||t.dataset.name.includes(lobbyQ)); t.classList.toggle('hidden',!ok); if(ok)n++ }); const e=$('lobbyEmpty'); if(e) e.classList.toggle('hidden',n>0) }
 function buildChips(){ $('catChips').innerHTML=['all','classic','bonus','jackpot','freespins','special','ways'].map(c=>`<button class="chip${c===lobbyCat?' on':''}" role="tab" aria-selected="${c===lobbyCat}" data-cat="${c}">${tr(c)}</button>`).join('') }
 $('catChips').onclick=e=>{ const b=e.target.closest('.chip'); if(!b)return; lobbyCat=b.dataset.cat; buildChips(); filterLobby() };
