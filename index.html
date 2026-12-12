@@ -590,6 +590,22 @@
 .nav-cta.nav-discord{background:#5865F2;color:#fff;display:inline-flex;align-items:center;gap:6px}
 .nav-cta.nav-discord:hover{background:#4752c4}
 @media (max-width:760px){.nav-cta.nav-discord{display:none!important}}
+.discord-card{margin-bottom:18px}
+.dc-tag{cursor:default}.dc-tag:hover{transform:none;color:rgba(255,255,255,.76);border-color:rgba(255,255,255,.10)}
+.offline-card .offline-hours{font-size:12.5px;margin-top:8px}
+.offline-card .offline-next{font:600 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-2);margin-top:4px}
+.offline-card .offline-next:empty{display:none}
+.clips-slider{position:relative}
+.clips-grid{display:flex;grid-template-columns:none;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:8px 2px 14px;overscroll-behavior-x:contain}
+.clips-grid::-webkit-scrollbar{display:none}
+.clips-grid .clip-card{flex:0 0 calc((100% - 24px) / 2.5);scroll-snap-align:start;min-width:0}
+.clip-arrow{position:absolute;top:calc(50% - 40px);z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(15,22,18,.82);color:#fff;font:400 28px/1 'Manrope',sans-serif;cursor:pointer;display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .2s ease,border-color .2s ease,opacity .2s ease}
+.clip-arrow:hover{background:rgba(15,22,18,.95);border-color:rgba(240,180,126,.6)}
+.clip-arrow[hidden]{display:none!important}
+.clip-prev{left:-14px}.clip-next{right:-14px}
+@media (hover:hover) and (pointer:fine) and (min-width:761px){.clip-arrow{display:flex}}
+@media (hover:hover) and (pointer:fine){.clip-media{cursor:pointer}}
+@media (max-width:760px){.clips-grid{gap:12px}.clips-grid .clip-card{flex:0 0 calc((100% - 2.4px) / 1.2)}}
 .hero-meta{display:none}
 #liveInfoCard[hidden],#offlineCard[hidden]{display:none}
 .offline-card{padding:20px 26px;gap:16px}
@@ -776,7 +792,9 @@ v.src=window.matchMedia('(max-width:760px)').matches?'hero_masa_mobil.mp4':'hero
 </div>
 <p>Bir round, biraz kaos. Lumos tarafının kısa bir Valorant anı.</p>
 </div>
-<div class="clips-grid">
+<div class="clips-slider" id="clipsSlider">
+<button class="clip-arrow clip-prev" type="button" aria-label="Önceki / Previous" hidden>‹</button>
+<div class="clips-grid" id="clipsGrid">
 <article class="clip-card">
 <div class="clip-media">
 <video aria-label="Lumos Valorant klibi 5" controls="" playsinline="" poster="lumos_1v5_clutch.jpg" preload="metadata">
@@ -833,6 +851,8 @@ v.src=window.matchMedia('(max-width:760px)').matches?'hero_masa_mobil.mp4':'hero
 </div>
 </article>
 </div>
+<button class="clip-arrow clip-next" type="button" aria-label="Sonraki / Next" hidden>›</button>
+</div>
 </div>
 </div>
 </section>
@@ -853,6 +873,8 @@ v.src=window.matchMedia('(max-width:760px)').matches?'hero_masa_mobil.mp4':'hero
 <div class="offline-text">
 <strong class="offline-title"><span class="live-dot"></span>Şu an yayında değilim</strong>
 <p>Yayın açılınca burada canlı izleyebilirsin.</p>
+<p class="offline-hours">Yayın saatleri: hafta içi 20:00–23:00</p>
+<p class="offline-next" id="nextStream"></p>
 </div>
 <a class="btn btn-primary" href="https://kick.com/lumossnox" rel="noopener" target="_blank">Kick'te takip et</a>
 </div>
@@ -868,6 +890,22 @@ v.src=window.matchMedia('(max-width:760px)').matches?'hero_masa_mobil.mp4':'hero
 </section>
 <section class="section contact" id="iletisim">
 <div class="container">
+<div class="contact-shell discord-card reveal">
+<div class="contact-copy">
+<h2>Lumos · Discord</h2>
+<p>Oyun, sohbet ve bolca zorba. Valorant başta olmak üzere birlikte oynayacak oyuncu arıyoruz. 25+ topluluk. Katılım başvuru ile; başvurular tek tek onaylanır.</p>
+<div class="identity-row">
+<span class="identity dc-tag">Valorant</span>
+<span class="identity dc-tag">CS2</span>
+<span class="identity dc-tag">PUBG</span>
+<span class="identity dc-tag">FC 26</span>
+<span class="identity dc-tag">Sohbet</span>
+</div>
+</div>
+<div class="contact-actions">
+<a class="btn btn-primary" href="https://discord.gg/egvJPj4UBd" rel="noopener" target="_blank">Katılım başvurusu yap <span aria-hidden="true">↗</span></a>
+</div>
+</div>
 <div class="contact-shell reveal">
 <div class="contact-copy">
 <span class="eyebrow">04 / bağlantı kur</span>
@@ -924,7 +962,7 @@ v.src=window.matchMedia('(max-width:760px)').matches?'hero_masa_mobil.mp4':'hero
       showToast(next === 'dark' ? 'Koyu mod aktif.' : 'Açık mod aktif.');
     });
 
-    const words = ['Muhasebe & Finans', 'Bisiklet & Yürüyüş', 'Kick / lumossnox', 'Valorant ağırlıklı'];
+    const words = ['Muhasebe & Finans', 'Bisiklet & Yürüyüş', 'Kick / lumossnox', 'Valorant ağırlıklı', 'Takım arkadaşı arıyoruz · Lumos Discord'];
     const rotator = document.getElementById('rotator');
     let rotatorIndex = 0;
     setInterval(() => {
@@ -1025,6 +1063,63 @@ v.src=window.matchMedia('(max-width:760px)').matches?'hero_masa_mobil.mp4':'hero
       check();setInterval(check,60000);
     })();
 
+    // Klip şeridi: oklar + bilgisayarda hover önizleme
+    (function(){
+      const grid=document.getElementById('clipsGrid');if(!grid)return;
+      const slider=document.getElementById('clipsSlider');
+      const prev=slider.querySelector('.clip-prev'),next=slider.querySelector('.clip-next');
+      const desktop=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+      function upd(){
+        const max=grid.scrollWidth-grid.clientWidth-2;
+        prev.hidden=grid.scrollLeft<=2;next.hidden=grid.scrollLeft>=max;
+      }
+      function step(d){const c=grid.querySelector('.clip-card');const w=c?c.getBoundingClientRect().width+16:300;grid.scrollBy({left:d*w,behavior:'smooth'});}
+      prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));
+      grid.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+      if(!desktop)return;
+      const cards=[...grid.querySelectorAll('.clip-card')];
+      cards.forEach(card=>{
+        const v=card.querySelector('video'),media=card.querySelector('.clip-media');
+        if(!v||!media)return;
+        v.removeAttribute('controls');v.muted=true;v.preload='metadata';
+        let active=false;
+        card.addEventListener('mouseenter',()=>{if(active)return;v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{});});
+        card.addEventListener('mouseleave',()=>{if(active)return;v.pause();try{v.currentTime=0}catch(e){}});
+        media.addEventListener('click',()=>{
+          if(active)return;
+          cards.forEach(o=>{if(o!==card&&o._clipReset)o._clipReset();});
+          active=true;v.muted=false;v.controls=true;v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(()=>{});
+        });
+        card._clipReset=()=>{if(!active)return;active=false;v.pause();v.controls=false;v.muted=true;try{v.currentTime=0}catch(e){}};
+      });
+    })();
+
+    // Yayın takvimi (Europe/Istanbul, hafta içi 20:00–23:00)
+    (function(){
+      const el=document.getElementById('nextStream');if(!el)return;
+      const TR=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+      const EN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+      function render(){
+        const en=document.documentElement.lang==='en';
+        const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Istanbul',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());
+        const g=t=>(parts.find(p=>p.type===t)||{}).value;
+        const wd=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g('weekday'));
+        const mins=(+g('hour'))*60+(+g('minute'));
+        if(wd<0||isNaN(mins)){el.textContent='';return;}
+        let txt;
+        if(wd<=4&&mins>=1200&&mins<1380){txt=en?'Back soon':'Birazdan buradayım';}
+        else{
+          let d,label;
+          if(wd<=4&&mins<1200){d=wd;label=en?'Today':'Bugün';}
+          else{d=wd+1;do{if(d%7<=4)break;d++;}while(true);d=d%7;label=(en?EN:TR)[d];}
+          txt=(en?'Next stream: ':'Sonraki yayın: ')+label+' 20:00';
+        }
+        if(el.textContent!==txt)el.textContent=txt;
+      }
+      render();setInterval(render,60000);
+      new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    })();
+
     // Premium interaction layer: desktop parallax / tilt, active nav, scroll progress.
     const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
     if (finePointer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1113,7 +1208,7 @@ const D={
 "Durum kontrol ediliyor…":"Checking status…","ŞU AN YAYINDA":"LIVE NOW","Şu an çevrimdışı":"Currently offline","● Kick Yayında":"● Live on Kick",
 "Valorant ağırlıklı akşam yayınları. Omen, Chamber ve arada mod değiştirten diğer oyunlar.":"Evening streams focused on Valorant. Omen, Chamber and a few other games when the mood changes.",
 "Kanala git":"Go to channel","Tekrar izle":"Replay","04 / bağlantı kur":"04 / connect","İş ve profesyonel konular için e-posta, oyun ve yayın için Kick ya da Discord üzerinden ulaşabilirsiniz.":"For business and professional matters, reach me by email; for gaming and streaming, via Kick or Discord.",
-"Şu an yayında değilim":"Not live right now","Yayın açılınca burada canlı izleyebilirsin.":"When I go live, you can watch right here.","Kick'te takip et":"Follow on Kick",
+"Şu an yayında değilim":"Not live right now","Takım arkadaşı arıyoruz · Lumos Discord":"Looking for teammates · Lumos Discord","Oyun, sohbet ve bolca zorba. Valorant başta olmak üzere birlikte oynayacak oyuncu arıyoruz. 25+ topluluk. Katılım başvuru ile; başvurular tek tek onaylanır.":"Games, chat and plenty of banter. Looking for players to team up with, mostly Valorant. 25+ community. Joining is by application; each request is reviewed.","Sohbet":"Chat","Katılım başvurusu yap":"Apply to join","Yayın saatleri: hafta içi 20:00–23:00":"Stream hours: weekdays 20:00–23:00 (Turkey time)","Yayın açılınca burada canlı izleyebilirsin.":"When I go live, you can watch right here.","Kick'te takip et":"Follow on Kick",
 "E-posta gönder":"Send email","E-posta":"Email","Yol":"Road","Gökyüzü":"Sky","açık hava":"outdoors","iş & iş dışı":"work & off work","Fotoğrafa dokun ya da kaydır":"Tap or swipe the photo","ev ekibi":"home crew","Dört patili ekip.":"The four-pawed crew.","Evin asıl sahipleri. Karta tıkla, albüm açılsın.":"The real owners of the house. Tap a card to open the album.","kıdemli":"senior","Evin en kıdemlisi; soyadını resmen almış tek üye. Sakin, ağırbaşlı, her şeyden haberdar.":"The most senior member — the only one with an official surname. Calm, dignified, aware of everything.","gözcü":"lookout","Dolap üstleri dahil evin bütün yükseklikleri onun bölgesi. Her şeyi yukarıdan izler.":"Every high spot in the house, wardrobe tops included, is his territory. Watches everything from above.","hanımefendi":"the lady","Mavi gözlü hanımefendi. Tasmasıyla parka çıkar, kazağıyla poz verir.":"The blue-eyed lady of the house. Goes to the park on a leash, poses in her sweater.","afacan":"the rascal","İsim konusunda bir türlü karar kılınamadı; adı İsimsiz kaldı. Enerjisi adının aksine gayet net.":"No one could ever settle on a name, so his name became Nameless. His energy, unlike his name, is very clear.","Muhasebe & Finans":"Accounting & Finance","Sunucuya katıl":"Join the server","Başa dön":"Back to top","Kopyalandı.":"Copied.","Sohbete katıl":"Join chat","🔴 Şu an canlı · İzle":"🔴 Live now · Watch"
 };
 const originals=new WeakMap();let current='tr';

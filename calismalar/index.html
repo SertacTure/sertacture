@@ -49,6 +49,7 @@ h1{font:600 clamp(48px,9vw,92px)/.95 'Playfair Display',serif;letter-spacing:-.0
 .card p{color:var(--muted);font-size:16px;flex:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 20px;border-radius:14px;text-decoration:none;font-weight:800;font-size:14px;background:var(--accent);color:#1b120d;transition:.25s ease;align-self:flex-start;margin-top:10px}
 .btn:hover{background:var(--accent-2);transform:translateY(-2px)}
+.card-cover{display:block;width:calc(100% + 68px);max-width:none;margin:-34px -34px 10px;aspect-ratio:16/9;object-fit:cover;border-radius:27px 27px 0 0}
 .note{margin-top:28px;font-size:13px;color:var(--muted);opacity:.7}
 .mobile-quick-dock{display:none}
 @media(max-width:760px){
@@ -63,6 +64,7 @@ nav{width:calc(100% - 18px);padding:8px 8px 8px 13px;border-radius:16px;gap:8px}
 main{padding:110px 0 110px}
 .cards{grid-template-columns:1fr;gap:16px;margin-top:32px}
 .card{padding:26px;border-radius:24px}
+.card-cover{width:calc(100% + 52px);margin:-26px -26px 8px;border-radius:23px 23px 0 0}
 .btn{width:100%}
 body{padding-bottom:72px}
 .mobile-quick-dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:250;display:flex;align-items:center;gap:6px;padding:7px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 16px 40px rgba(0,0,0,.26);max-width:calc(100% - 18px)}
@@ -110,6 +112,7 @@ body{padding-bottom:72px}
 <span class="eyebrow games-eyebrow">oyunlar</span>
 <div class="cards cards-one">
 <article class="card">
+<img class="card-cover" src="/calismalar/lumos-arcade.jpg" alt="Lumos Arcade oyun lobisi" loading="lazy">
 <h2>Lumos Arcade</h2>
 <p>Kendi yaptığım 12 oyunlu slot simülasyonu. Yalnızca sanal kredi; gerçek para, ödeme veya ödül yoktur.</p>
 <a class="btn" href="https://oyun.sertacture.com">Oyna <span aria-hidden="true">→</span></a>
