@@ -2040,7 +2040,7 @@ async function presentLines(r,from,resume){
     for(const c of mc){ setStrip(c,r.evalGrid[c],r.vals[c]); r.mystery.cells.filter(([cc])=>cc===c).forEach(([cc,rr])=>{ const e=cellEl(cc,rr); if(e) e.classList.add('mq') }) }
     grid=r.evalGrid.map(col=>col.slice()); describeGrid(grid);
     if(!resume){ msg(`Gizemli taşlar → ${SYMNAME[r.mystery.sym]} (${r.mystery.cells.length} taş)`); await waitS(800) } }
-  if(r.expanded.length){ if(!resume){ for(const c of r.expanded){ wildExpand(c,r.evalGrid[c],r.vals[c]); sfx.crackle(); AUD.play('wild.expand'); await waitS(900) } } else r.expanded.forEach(c=>setStrip(c,r.evalGrid[c],r.vals[c])) }
+  if(r.expanded.length&&r.wins&&r.wins.length){ if(!resume){ for(const c of r.expanded){ wildExpand(c,r.evalGrid[c],r.vals[c]); sfx.crackle(); AUD.play('wild.expand'); await waitS(900) } } else r.expanded.forEach(c=>setStrip(c,r.evalGrid[c],r.vals[c])) }
   const total=r.baseWin;
   if(total>0&&!resume){ pendingWin=total; state='win'; showWins(r.wins); bulbMode='win'; const m=total/r.totalBet; winFX(r.wins,m>=15?m:0);
     if(m>=15){sfx.big();bigWin(m>=50?'MEGA KAZANÇ':'BÜYÜK KAZANÇ');say(m>=50?'Mega kazanç!':'Büyük kazanç!')} else winSound(m);
@@ -2160,21 +2160,22 @@ const bonusTrace=[];
 function bonusRespin(fresh,step){ return new Promise(res=>{
   const empties=[]; for(let c=0;c<5;c++) for(let r=0;r<G.rows;r++) if(!bonusCells.has(c+','+r)) empties.push({c,r});
   const fm=new Map(fresh.map(b=>[b.c+','+b.r,b])), plan=BP.planRespin(empties,new Set(fresh.map(b=>b.c*10+b.r)),SPD[speed]?speed:'normal',1);
-  const M=plan.cells.map(p=>{ const e=cellEl(p.c,p.r), b=fm.get(p.c+','+p.r); e.className='cell empty mspin'; e.innerHTML='<div class="mini"><div class="mstrip"><div class="ms"></div><div class="ms"></div></div></div>';
+  const STG=({normal:260,quick:170,turbo:80})[SPD[speed]?speed:'normal']; // hucreler tek tek baslar
+  const M=plan.cells.map((p,ix)=>{ const e=cellEl(p.c,p.r), b=fm.get(p.c+','+p.r); e.className='cell empty mspin'; e.innerHTML='<div class="mini"><div class="mstrip"><div class="ms"></div><div class="ms"></div></div></div>';
     const L=RMx.PAD+p.cells+3, tape=Array.from({length:L},(_,i)=>(i<=RMx.PAD+1||i>=RMx.PAD+p.cells)?null:MDECOR[(i+p.c*3+p.r*5+step*7)%MDECOR.length]); tape[RMx.PAD]=b?'B':null;
-    return {p,e,b,tape,strip:e.querySelector('.mstrip'),slots:[...e.querySelectorAll('.ms')],shown:[-1,-1],stopped:false,done:false} });
+    return {off:ix*STG,p,e,b,tape,strip:e.querySelector('.mstrip'),slots:[...e.querySelectorAll('.ms')],shown:[-1,-1],stopped:false,done:false} });
   const t0=performance.now(); AUD.play('belllink.respin'); bonusTrace.push({e:'respin',step,empties:empties.length,fresh:fresh.length,at:t0});
   const tierOf=v=>typeof v==='string'?({MINI:'I',MINOR:'N',MAJOR:'J'})[v]:'B';
-  for(const m of M) AUD.playAt(m.b?'bell.lock':'belllink.cellstop',t0+m.p.stopAt,{index:m.p.r,tier:m.b?tierOf(m.b.v):undefined});
-  const frame=()=>{ const t=performance.now()-t0; let moving=0;
-    for(const m of M){ if(m.done) continue; moving++; const y=RMx.position(m.p.plan,t), b0=Math.floor(y), f=y-b0;
+  for(const m of M) AUD.playAt(m.b?'bell.lock':'belllink.cellstop',t0+m.off+m.p.stopAt,{index:m.p.r,tier:m.b?tierOf(m.b.v):undefined});
+  const frame=()=>{ const t0n=performance.now()-t0; let moving=0;
+    for(const m of M){ if(m.done) continue; moving++; const t=t0n-m.off; if(t<0) continue; const y=RMx.position(m.p.plan,t), b0=Math.floor(y), f=y-b0;
       for(let k=0;k<2;k++){ const i=Math.min(m.tape.length-1,Math.max(0,b0+k)); if(m.shown[k]!==i){ m.shown[k]=i; const s=m.tape[i]; m.slots[k].innerHTML=s?`<div class="msym${i!==RMx.PAD?' dec':''}">${artFor(s)}</div>`:'' } }
       m.strip.style.transform=`translate3d(0,${(-f*50).toFixed(3)}%,0)`;
       if(!m.stopped&&t>=m.p.stopAt){ m.stopped=true; bonusTrace.push({e:m.b?'land':'stop',c:m.p.c,r:m.p.r,step,at:performance.now()});
         if(m.b){ bonusCells.set(m.p.c+','+m.p.r,m.b); m.e.classList.add('landing'); const bb=m.e.getBoundingClientRect(); sparks(bb.left+bb.width/2,bb.top+bb.height/2,Math.round(22*Q.scale()));
           const d=document.createElement('i'); d.className='shock'; m.e.appendChild(d); setTimeout(()=>d.remove(),700) } }
       if(t>=m.p.plan.total){ m.done=true; renderBonusCell(m.p.c,m.p.r); m.e.classList.add(m.b?'landed':'mland') } }
-    if(moving===0&&t>=plan.end){ bonusTrace.push({e:'respin.end',step,at:performance.now()}); res(); return }
+    if(moving===0){ bonusTrace.push({e:'respin.end',step,at:performance.now()}); res(); return }
     requestAnimationFrame(frame) };
   requestAnimationFrame(frame) }) }
 async function presentBonus(r,from){
